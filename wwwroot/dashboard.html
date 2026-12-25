@@ -1,0 +1,250 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Мой кошелёк — WalletBank</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/sidebar.js" defer></script>
+    <script src="/js/dashboard.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Боковая панель -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">W</div>
+            <div class="logo-text">
+                <strong>WalletBank</strong>
+                <span>Банковская система</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="/dashboard.html" data-page="dashboard">
+                <span class="menu-icon">◫</span>
+                <span>Мой кошелёк</span>
+            </a>
+
+            <a href="/cards.html" data-page="cards">
+                <span class="menu-icon">💳</span>
+                <span>Банковские карты</span>
+            </a>
+
+            <a href="/operations.html" data-page="operations">
+                <span class="menu-icon">⇄</span>
+                <span>Операции</span>
+            </a>
+
+            <a href="/transactions.html" data-page="transactions">
+                <span class="menu-icon">📋</span>
+                <span>История транзакций</span>
+            </a>
+
+            <a href="/admin.html" id="adminLink" data-page="admin" hidden>
+                <span class="menu-icon">⚙</span>
+                <span>Админ-панель</span>
+            </a>
+
+            <a href="/permissions.html" id="permissionsLink"
+               data-page="permissions" hidden>
+                <span class="menu-icon">🔐</span>
+                <span>Разрешения</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout-button" onclick="logout()">
+                <span>↪</span>
+                Выйти из аккаунта
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- Основная часть -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Мой кошелёк</h1>
+                <p class="auth-description" style="text-align:left; margin:8px 0 0">
+                    Добро пожаловать в WalletBank
+                </p>
+            </div>
+
+            <div class="user-info">
+                <div>
+                    <strong id="userName">Пользователь</strong>
+                    <p id="userEmail" style="font-size:12px;color:#718096;margin-top:4px">
+                        —
+                    </p>
+                </div>
+
+                <div class="user-avatar" id="userAvatar">U</div>
+            </div>
+        </header>
+
+        <div id="pageMessage" class="form-message"></div>
+
+        <!-- Загрузка -->
+        <section id="loadingSection" class="panel">
+            Загружаем информацию о вашем кошельке...
+        </section>
+
+        <!-- Если кошелька ещё нет -->
+        <section id="createWalletSection" class="panel" hidden>
+
+            <div class="panel-header">
+                <h2>Откройте свой кошелёк</h2>
+            </div>
+            <p style="color:#718096;line-height:1.7;margin-bottom:25px">
+                Для начала работы заполните данные.
+                После создания кошелёк будет ожидать подтверждения
+                вашей личности администратором.
+            </p>
+
+            <div id="createMessage" class="form-message"></div>
+
+            <form id="createWalletForm">
+
+                <div class="form-group">
+                    <label for="fullName">Полное имя</label>
+                    <input
+                            type="text"
+                            id="fullName"
+                            class="form-control"
+                            maxlength="150"
+                            placeholder="Введите полное имя"
+                            required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phoneNumber">Номер телефона</label>
+                    <input
+                            type="tel"
+                            id="phoneNumber"
+                            class="form-control"
+                            maxlength="9"
+                            placeholder="920000000"
+                            required>
+                </div>
+
+                <button
+                        type="submit"
+                        id="createWalletButton"
+                        class="btn btn-primary btn-block">
+                    Создать кошелёк
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Информация о существующем кошельке -->
+        <section id="walletSection" hidden>
+
+            <div class="wallet-card">
+
+                <div class="wallet-card-label">
+                    ДОСТУПНЫЙ БАЛАНС
+                </div>
+
+                <div class="wallet-balance" id="walletBalance">
+                    0.00
+                </div>
+
+                <div class="wallet-account" id="accountNumber">
+                    —
+                </div>
+
+                <div class="wallet-card-footer">
+                    <span id="walletOwner">Владелец</span>
+                    <span>WALLETBANK</span>
+                </div>
+
+            </div>
+
+            <div class="stats-grid" style="margin-top:25px">
+
+                <div class="stat-card">
+                    <div class="stat-label">Статус кошелька</div>
+                    <div id="walletStatus">—</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Идентификация</div>
+                    <div id="identityStatus">—</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Лимит кошелька</div>
+                    <div class="stat-value" id="walletLimit">0.00</div>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Информация о счёте</h2>
+                </div>
+
+                <div class="wallet-details">
+                    <div class="detail-row">
+                        <span>Имя владельца</span>
+                        <strong id="detailFullName">—</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Номер телефона</span>
+                        <strong id="detailPhone">—</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Номер счёта</span>
+                        <strong id="detailAccount">—</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Дата открытия</span>
+                        <strong id="detailCreated">—</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="pendingNotice" class="notice" hidden>
+                Ваш кошелёк создан и ожидает проверки администратором.
+                После подтверждения идентификации вы сможете пользоваться
+                финансовыми операциями.
+            </div>
+
+            <div id="activeNotice" class="notice" hidden
+                 style="background:#eaf8f1;color:#21865e">
+                Ваша личность подтверждена. Кошелёк активен.
+                Вы можете пользоваться доступными финансовыми операциями.
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

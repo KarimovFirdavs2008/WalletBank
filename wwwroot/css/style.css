@@ -1,0 +1,1860 @@
+﻿
+/* ==========================================
+   WALLETBANK — GLOBAL STYLES
+========================================== */
+
+/* Локальные системные шрифты */
+body {
+    font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --primary: #173b75;
+    --primary-dark: #102b57;
+    --primary-light: #eaf1fb;
+    --accent: #35a47c;
+
+    --background: #f4f7fb;
+    --surface: #ffffff;
+
+    --text: #18243a;
+    --text-secondary: #718096;
+
+    --border: #e5eaf1;
+    --danger: #dc5353;
+    --warning: #d99b30;
+    --success: #25966c;
+
+    --radius: 16px;
+    --shadow: 0 8px 30px rgba(20, 40, 75, 0.07);
+}
+
+/* ==========================================
+   1. RESET AND GLOBAL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   2. BUTTONS
+========================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 11px 20px;
+
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background: #ffffff;
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+    background: var(--primary-light);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn:disabled,
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   3. LANDING PAGE
+========================================== */
+
+.landing-page {
+    background: #f8faff;
+}
+
+.landing-header {
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.brand-icon {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 11px;
+}
+
+.landing-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hero {
+    max-width: 1200px;
+    min-height: 650px;
+    margin: auto;
+    padding: 80px 30px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    margin: 25px 0;
+    color: var(--primary-dark);
+
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.12;
+}
+
+.hero-content p {
+    max-width: 480px;
+
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Демонстрационная карта на главной странице */
+
+.hero-visual .bank-card {
+    width: 100%;
+    max-width: 420px;
+    min-height: 250px;
+    padding: 30px;
+
+    border-radius: 22px;
+    color: white;
+
+    background: linear-gradient(135deg, #173b75, #0c2147);
+    box-shadow: 0 25px 60px rgba(23, 59, 117, 0.25);
+
+    transform: rotate(-4deg);
+}
+
+.bank-card-top,
+.bank-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.bank-card-top {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.bank-card-top span:last-child {
+    font-size: 22px;
+    font-style: italic;
+}
+
+.card-chip {
+    margin-top: 35px;
+    color: #e8d9a7;
+    font-size: 35px;
+}
+
+.card-number {
+    margin-top: 20px;
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.bank-card-bottom {
+    margin-top: 27px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    opacity: 0.8;
+}
+
+.landing-footer {
+    padding: 25px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ==========================================
+   4. AUTH PAGES
+========================================== */
+
+.auth-page {
+    min-height: 100vh;
+    padding: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+            radial-gradient(circle at top left, #e2ecfc, transparent 40%),
+            var(--background);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 38px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.auth-logo {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.auth-logo .brand {
+    justify-content: center;
+}
+
+.auth-card h1 {
+    margin-bottom: 10px;
+    font-size: 26px;
+    text-align: center;
+}
+
+.auth-description {
+    margin-bottom: 28px;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.auth-bottom {
+    margin-top: 24px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+}
+
+.auth-bottom a {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* ==========================================
+   5. FORMS
+========================================== */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label,
+.operation-form label,
+.permissions-page label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-control,
+.permissions-page select {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+
+    background: #fbfcfe;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.form-control:focus,
+.permissions-page select:focus {
+    background: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(23, 59, 117, 0.08);
+}
+
+.form-control::placeholder {
+    color: #a0aaba;
+}
+
+/* Сообщения форм */
+
+.form-message {
+    margin-top: 12px;
+    margin-bottom: 18px;
+    padding: 11px 13px;
+
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message.error {
+    display: block;
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.form-message.success {
+    display: block;
+    color: #166534;
+    background: #dcfce7;
+}
+
+/* ==========================================
+   6. DASHBOARD LAYOUT
+========================================== */
+
+.dashboard-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--background);
+}
+
+/* ==========================================
+   7. SIDEBAR
+========================================== */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+
+    flex: 0 0 260px;
+    width: 260px;
+    height: 100vh;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 25px 16px;
+    overflow-y: auto;
+
+    background: #ffffff;
+    color: var(--text);
+    border-right: 1px solid var(--border);
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 5px 10px 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    background: var(--primary);
+    color: #ffffff;
+
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.logo-text strong {
+    color: var(--primary-dark);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.logo-text span {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    margin-top: 25px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 14px;
+    border-radius: 10px;
+
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-menu a:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.sidebar-menu a.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.menu-icon {
+    width: 22px;
+    flex-shrink: 0;
+
+    text-align: center;
+    font-size: 18px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.logout-button {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 14px;
+
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+
+    color: var(--danger);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.logout-button:hover {
+    background: #fff0f0;
+}
+
+.logout-button span {
+    font-size: 19px;
+}
+
+/* Основная область */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+/* ==========================================
+   8. TOPBAR
+========================================== */
+
+.topbar {
+    width: 100%;
+    min-height: 95px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 22px 28px;
+    margin-bottom: 28px;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.topbar h1 {
+    margin: 0;
+    color: var(--primary-dark);
+
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.topbar p {
+    margin-top: 7px;
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.topbar-user,
+.user-info {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.topbar-user span,
+.topbar-user strong,
+.user-info strong {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.user-info p {
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.user-avatar {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   9. DASHBOARD CARDS
+========================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.panel,
+.stat-card,
+.permissions-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.stat-card {
+    padding: 24px;
+}
+
+.stat-label {
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.stat-value {
+    color: var(--primary-dark);
+    font-size: 27px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.panel {
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.panel-header h2 {
+    color: var(--primary-dark);
+    font-size: 18px;
+}
+
+/* ==========================================
+   10. WALLET CARD
+========================================== */
+
+.wallet-card {
+    padding: 30px;
+    border-radius: 18px;
+
+    color: #ffffff;
+    background: linear-gradient(120deg, #173b75, #24599b);
+
+    box-shadow: 0 15px 35px rgba(23, 59, 117, 0.18);
+}
+
+.wallet-card-label {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.wallet-balance {
+    margin: 18px 0;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.wallet-account {
+    font-size: 16px;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+}
+
+.wallet-card-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 30px;
+
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* ==========================================
+   11. WALLET DETAILS
+========================================== */
+
+.wallet-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+
+    font-size: 14px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row span {
+    color: var(--text-secondary);
+}
+
+.detail-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   12. STATUS BADGES
+========================================== */
+
+.status {
+    display: inline-flex;
+    padding: 7px 12px;
+
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status.active {
+    background: #e5f7ef;
+    color: #21865e;
+}
+
+.status.pending {
+    background: #fff5df;
+    color: #b17b1e;
+}
+
+.status.rejected,
+.status.blocked,
+.status.closed {
+    background: #ffeded;
+    color: #cb4545;
+}
+
+/* ==========================================
+   13. OPERATIONS
+========================================== */
+
+.operation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.operation-form {
+    padding: 20px;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.operation-form h3 {
+    margin-bottom: 18px;
+    color: var(--primary-dark);
+    font-size: 16px;
+}
+
+.operation-form .form-control {
+    margin-bottom: 15px;
+}
+
+.operation-info {
+    padding: 18px;
+    margin-bottom: 20px;
+
+    border-radius: 12px;
+    background: #f1f5f9;
+}
+
+.operation-info span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.operation-info h3 {
+    margin-top: 8px;
+}
+
+.notice {
+    padding: 16px;
+
+    border-radius: 12px;
+    background: #fff5df;
+    color: #966a1b;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.transaction-panel {
+    margin-top: 25px;
+}
+
+.panel-description {
+    margin-top: 6px;
+    margin-bottom: 20px;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* ==========================================
+   14. TABLES
+========================================== */
+
+.table-wrapper,
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table-wrapper {
+    margin-top: 20px;
+}
+
+table,
+.admin-table,
+.transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table {
+    min-width: 550px;
+}
+
+.admin-table {
+    min-width: 900px;
+}
+
+.transactions-table {
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 14px 15px;
+    text-align: left;
+
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    background: #f8fafc;
+    color: var(--text-secondary);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    color: var(--text);
+}
+
+tbody tr:hover {
+    background: #fafcff;
+}
+
+.transactions-table th,
+.transactions-table td {
+    white-space: nowrap;
+}
+
+.transaction-deposit {
+    color: #16845b;
+    font-weight: 600;
+}
+
+.transaction-withdraw {
+    color: #dc4444;
+    font-weight: 600;
+}
+
+.empty-transactions {
+    padding: 25px !important;
+    color: var(--text-secondary);
+    text-align: center !important;
+}
+
+.loading-text {
+    padding: 15px 0;
+    color: var(--text-secondary);
+}
+
+.transaction-day-header td {
+    padding: 13px 15px;
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 700;
+}
+
+/* ==========================================
+   15. ADMIN PANEL
+========================================== */
+
+.admin-content {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+}
+
+.admin-section {
+    margin-top: 25px;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.admin-actions button {
+    padding: 7px 11px;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.admin-form-grid input {
+    width: 100%;
+}
+
+.admin-message {
+    margin-top: 12px;
+}
+
+/* ==========================================
+   16. PERMISSIONS PAGE
+========================================== */
+
+.permissions-page {
+    margin: 0;
+    padding: 0;
+
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+.permissions-page .permissions-container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.permissions-page .permissions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.permissions-page h1 {
+    color: var(--primary-dark);
+    font-size: 25px;
+}
+
+.permissions-page .permissions-card {
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.permissions-page .permission {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.permissions-page .permission:last-child {
+    border-bottom: none;
+}
+
+.permissions-page .permission-info strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.permissions-page .permission-info small {
+    color: var(--text-secondary);
+}
+
+.permissions-page .permission input {
+    width: 19px;
+    height: 19px;
+    cursor: pointer;
+}
+
+.permissions-page .permissions-button {
+    min-height: 42px;
+    padding: 11px 20px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--primary);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.permissions-page .permissions-button:hover {
+    background: var(--primary-dark);
+}
+
+.permissions-page .permissions-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.permissions-page .permissions-button.secondary {
+    background: #64748b;
+}
+
+.permissions-page .permissions-button.secondary:hover {
+    background: #475569;
+}
+
+.permissions-page #message {
+    display: none;
+    padding: 13px;
+    margin-bottom: 18px;
+    border-radius: 9px;
+}
+
+.permissions-page #message.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.permissions-page #message.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.permissions-page #permissionsList {
+    margin-top: 15px;
+}
+
+.permissions-page .empty {
+    padding: 20px 0;
+    color: var(--text-secondary);
+}
+
+.permissions-page .permissions-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* ==========================================
+   17. BANK CARDS PAGE
+========================================== */
+
+.cards-section {
+    margin-top: 25px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 22px;
+}
+
+/* Карты пользователя */
+
+.cards-grid .bank-card {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 0;
+    padding: 25px;
+
+    border-radius: 18px;
+    color: #ffffff;
+
+    background: linear-gradient(135deg, #172554, #1d4ed8, #2563eb);
+    box-shadow: 0 12px 30px rgba(30, 64, 175, 0.2);
+
+    transform: none;
+}
+
+.cards-grid .bank-card::after {
+    content: "";
+
+    position: absolute;
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+
+    right: -65px;
+    top: -65px;
+
+    pointer-events: none;
+}
+
+.bank-card-brand {
+    font-size: 23px;
+    font-weight: 800;
+    font-style: italic;
+}
+
+.bank-card-chip {
+    font-size: 30px;
+}
+
+.bank-card-number {
+    margin: 30px 0;
+
+    font-size: 21px;
+    letter-spacing: 2px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.cards-grid .bank-card-bottom {
+    margin-bottom: 25px;
+}
+
+.bank-card-bottom div,
+.bank-card-balance {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cards-grid .bank-card small {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.cards-grid .bank-card-bottom strong {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.bank-card-balance {
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bank-card-balance strong {
+    font-size: 23px;
+}
+
+.bank-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.bank-card-actions button {
+    flex: 1;
+    min-width: 125px;
+    font-size: 12px;
+}
+
+.bank-card-actions .btn-secondary {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ==========================================
+   18. TRANSACTION HISTORY
+========================================== */
+
+.transaction-header,
+.receipt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.transaction-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.transaction-filter {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin: 20px 0;
+}
+
+.transaction-filter label {
+    font-weight: 600;
+}
+
+.transaction-filter input {
+    max-width: 220px;
+}
+
+.filter-date-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.filter-date-group input {
+    min-width: 180px;
+}
+
+/* ==========================================
+   19. TRANSFER RECEIPT
+========================================== */
+
+.transfer-receipt-section {
+    margin-top: 25px;
+}
+
+.receipt-header h2 {
+    margin-bottom: 5px;
+}
+
+.receipt-header p {
+    color: #777777;
+}
+
+.receipt-status {
+    padding: 8px 15px;
+
+    border-radius: 20px;
+    background: #dcfce7;
+    color: #15803d;
+
+    font-weight: 600;
+}
+
+.receipt-content {
+    width: 100%;
+    max-width: 650px;
+    padding: 30px;
+
+    background: #ffffff;
+    color: #222222;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.receipt-brand {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.receipt-brand h2 {
+    margin-bottom: 5px;
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.receipt-brand p {
+    color: #777777;
+}
+
+.receipt-amount {
+    padding: 20px;
+    margin-bottom: 25px;
+
+    border-radius: 10px;
+    background: var(--primary-light);
+
+    text-align: center;
+}
+
+.receipt-amount span {
+    color: #666666;
+}
+
+.receipt-amount h1 {
+    margin-top: 10px;
+    color: var(--success);
+    font-size: 30px;
+}
+
+.receipt-info,
+.receipt-person {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.receipt-info > div,
+.receipt-person > div {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.receipt-info span,
+.receipt-person span {
+    color: #777777;
+}
+
+.receipt-info strong,
+.receipt-person strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.receipt-person h3 {
+    margin-bottom: 5px;
+    color: var(--primary);
+}
+
+.receipt-content hr {
+    margin: 25px 0;
+
+    border: none;
+    border-top: 1px dashed #cccccc;
+}
+
+.receipt-success {
+    color: #15803d;
+}
+
+.receipt-footer {
+    margin-top: 25px;
+    color: #777777;
+    text-align: center;
+}
+
+.receipt-footer strong {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.receipt-footer p {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+#downloadReceiptButton {
+    margin-top: 20px;
+}
+
+/* ==========================================
+   20. RECIPIENT INFORMATION
+========================================== */
+
+.recipient-info {
+    margin: 12px 0 18px;
+    padding: 14px 16px;
+
+    border: 1px solid #16a34a;
+    border-radius: 10px;
+
+    background: #f0fdf4;
+}
+
+.recipient-info[hidden] {
+    display: none !important;
+}
+
+.recipient-info-label {
+    margin-bottom: 6px;
+    color: #15803d;
+    font-size: 13px;
+}
+
+.recipient-info strong {
+    display: block;
+    margin-bottom: 4px;
+
+    color: #166534;
+    font-size: 17px;
+}
+
+#recipientPhoneDisplay {
+    color: #64748b;
+    font-size: 13px;
+}
+
+#recipientLookupMessage {
+    min-height: 20px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+#recipientLookupMessage.info {
+    color: #2563eb;
+}
+
+#recipientLookupMessage.success {
+    color: #15803d;
+}
+
+#recipientLookupMessage.error {
+    color: #dc2626;
+}
+
+#transferButton:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   21. LEGACY SIDEBAR NAVIGATION
+   Оставлено для страниц, где ещё используется
+   sidebar-nav вместо sidebar-menu.
+========================================== */
+
+.sidebar-brand {
+    margin-bottom: 35px;
+    padding: 0 10px;
+}
+
+.sidebar-brand h2 {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.sidebar-brand span {
+    display: block;
+    margin-top: 5px;
+    color: #c6d3e8;
+    font-size: 14px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    padding: 13px 14px;
+
+    border-radius: 10px;
+    color: #c6d3e8;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.2s ease;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.sidebar-nav .back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 100%;
+    padding: 12px 16px;
+    margin-top: 12px;
+
+    background: #ffffff;
+    color: var(--primary-dark);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.sidebar-nav .back-button:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   22. RESPONSIVE — TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 50px;
+    }
+
+    .hero-content p {
+        margin: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================
+   23. RESPONSIVE — MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: auto;
+        flex-basis: auto;
+
+        padding: 16px;
+        overflow: visible;
+    }
+
+    .sidebar-logo {
+        padding-bottom: 15px;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 15px;
+    }
+
+    .sidebar-menu a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+        padding-top: 12px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .topbar {
+        min-height: auto;
+        align-items: flex-start;
+
+        padding: 18px;
+        margin-bottom: 20px;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .topbar p {
+        font-size: 13px;
+    }
+
+    .operation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transaction-header,
+    .receipt-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .permissions-page .permissions-card {
+        padding: 17px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-nav a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-nav .back-button {
+        margin-top: 0;
+    }
+}
+
+/* ==========================================
+   24. RESPONSIVE — SMALL PHONES
+========================================== */
+
+@media (max-width: 600px) {
+    .landing-header {
+        padding: 18px;
+    }
+
+    .landing-nav {
+        gap: 12px;
+    }
+
+    .landing-nav .btn {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 45px 20px;
+        gap: 45px;
+    }
+
+    .hero-visual .bank-card {
+        transform: none;
+        min-height: 220px;
+        padding: 23px;
+    }
+
+    .auth-card {
+        padding: 27px 22px;
+    }
+
+    .bank-card-number {
+        font-size: 17px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .transaction-actions {
+        width: 100%;
+    }
+
+    .transaction-actions button {
+        flex: 1;
+    }
+
+    .transaction-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .transaction-filter input {
+        max-width: 100%;
+    }
+
+    .filter-date-group input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .transaction-filter button {
+        width: 100%;
+    }
+
+    .receipt-content {
+        padding: 18px;
+    }
+
+    .receipt-info > div,
+    .receipt-person > div {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .receipt-info strong,
+    .receipt-person strong {
+        text-align: left;
+    }
+
+    .permissions-page .permissions-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .permissions-page .permissions-header .btn {
+        width: 100%;
+    }
+
+    .permissions-page .permission {
+        align-items: flex-start;
+    }
+
+    .wallet-balance {
+        font-size: 29px;
+    }
+}
+
+/* ==========================================
+   25. RESPONSIVE — VERY SMALL SCREENS
+========================================== */
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-direction: column;
+    }
+
+    .topbar-user,
+    .user-info {
+        justify-content: flex-start;
+    }
+
+    .detail-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .detail-row strong {
+        text-align: left;
+    }
+}

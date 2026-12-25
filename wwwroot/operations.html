@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="ru" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Операции с кошельком</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Боковая панель -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">W</div>
+            <div class="logo-text">
+                <strong>WalletBank</strong>
+                <span>Банковская система</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="/dashboard.html" data-page="dashboard">
+                <span class="menu-icon">◫</span>
+                <span>Мой кошелёк</span>
+            </a>
+
+            <a href="/cards.html" data-page="cards">
+                <span class="menu-icon">💳</span>
+                <span>Банковские карты</span>
+            </a>
+
+            <a href="/operations.html" data-page="operations">
+                <span class="menu-icon">⇄</span>
+                <span>Операции</span>
+            </a>
+
+            <a href="/transactions.html" data-page="transactions">
+                <span class="menu-icon">📋</span>
+                <span>История транзакций</span>
+            </a>
+
+            <a href="/admin.html" id="adminLink" data-page="admin" hidden>
+                <span class="menu-icon">⚙</span>
+                <span>Админ-панель</span>
+            </a>
+
+            <a href="/permissions.html" id="permissionsLink"
+               data-page="permissions" hidden>
+                <span class="menu-icon">🔐</span>
+                <span>Разрешения</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout-button" onclick="logout()">
+                <span>↪</span>
+                Выйти из аккаунта
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Основная часть страницы -->
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h1>Операции с кошельком</h1>
+                <p>Пополнение и переводы денежных средств</p>
+            </div>
+
+            <a href="/dashboard.html" class="btn btn-outline">
+                ← Назад к кошельку
+            </a>
+        </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Текущий баланс</div>
+            <div id="currentBalance">Загрузка...</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Лимит кошелька</div>
+            <div id="currentLimit">Загрузка...</div>
+        </div>
+    </div>
+
+    <div class="operation-grid">
+
+        <!-- Перевод по номеру телефона -->
+        <form id="transferForm" class="operation-form">
+            <h2>Перевести деньги</h2>
+
+            <label for="recipientPhone">Номер телефона получателя</label>
+
+            <input
+                    type="text"
+                    id="recipientPhone"
+                    class="form-control"
+                    placeholder="92 761 9498"
+                    maxlength="11"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    required
+            >
+
+            <div id="recipientLookupMessage"
+                 class="form-message"
+                 aria-live="polite"></div>
+
+            <div id="recipientInfo"
+                 class="recipient-info"
+                 hidden>
+                <div class="recipient-info-label">
+                    Получатель найден
+                </div>
+                <strong id="recipientName">—</strong>
+                <div id="recipientPhoneDisplay"></div>
+            </div>
+
+            <label for="transferAmount">Сумма перевода</label>
+
+            <input
+                    type="number"
+                    id="transferAmount"
+                    class="form-control"
+                    placeholder="Введите сумму"
+                    min="0.01"
+                    step="0.01"
+                    required
+            >
+
+            <button
+                    type="submit"
+                    class="btn btn-primary btn-block"
+                    id="transferButton"
+                    disabled>
+                Перевести деньги
+            </button>
+
+            <div id="transferMessage"
+                 class="form-message"
+                 aria-live="polite"></div>
+        </form>
+        
+
+        <!-- Квитанция о переводе -->
+        <section id="transferReceiptSection"
+                 class="panel transfer-receipt-section"
+                 hidden>
+
+            <div class="receipt-header">
+                <div>
+                    <h2>Квитанция о переводе</h2>
+                    <p>WalletBank — подтверждение операции</p>
+                </div>
+
+                <span class="receipt-status">Успешно</span>
+            </div>
+
+            <div id="receiptContent" class="receipt-content">
+
+                <div class="receipt-brand">
+                    <h2>WalletBank</h2>
+                    <p>Платёжная квитанция</p>
+                </div>
+
+                <div class="receipt-amount">
+                    <span>Сумма перевода</span>
+                    <h1 id="receiptAmount">0.00 TJS</h1>
+                </div>
+
+                <div class="receipt-info">
+                    <div>
+                        <span>Номер квитанции</span>
+                        <strong id="receiptNumber">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Дата и время</span>
+                        <strong id="receiptDate">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Статус</span>
+                        <strong class="receipt-success">
+                            Успешно выполнен
+                        </strong>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="receipt-person">
+                    <h3>Отправитель</h3>
+
+                    <div>
+                        <span>ФИО</span>
+                        <strong id="receiptSenderName">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Телефон</span>
+                        <strong id="receiptSenderPhone">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Номер счёта</span>
+                        <strong id="receiptSenderAccount">—</strong>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="receipt-person">
+                    <h3>Получатель</h3>
+
+                    <div>
+                        <span>ФИО</span>
+                        <strong id="receiptRecipientName">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Телефон</span>
+                        <strong id="receiptRecipientPhone">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Номер счёта</span>
+                        <strong id="receiptRecipientAccount">—</strong>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="receipt-footer">
+                    <strong>WalletBank</strong>
+                    <p>Спасибо за использование нашего сервиса.</p>
+                </div>
+
+            </div>
+
+            <button
+                    type="button"
+                    id="downloadReceiptButton"
+                    class="btn btn-primary">
+                ↓ Скачать квитанцию PDF
+            </button>
+
+        </section>
+    </div>
+
+    </main> 
+</div> 
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/sidebar.js"></script>
+<script src="/js/operations.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Регистрация — WalletBank</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/register.js" defer></script>
+</head>
+
+<body class="auth-page">
+
+<div class="auth-card">
+
+    <div class="auth-logo">
+        <a href="/" class="brand">
+            <span class="brand-icon">W</span>
+            WalletBank
+        </a>
+    </div>
+
+    <h1>Создать аккаунт</h1>
+
+    <p class="auth-description">
+        Зарегистрируйтесь, чтобы открыть свой цифровой кошелёк.
+    </p>
+
+    <div id="message" class="form-message"></div>
+
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label for="fullName">Полное имя</label>
+
+            <input
+                    type="text"
+                    id="fullName"
+                    class="form-control"
+                    placeholder="Например, Иван Иванов"
+                    maxlength="150"
+                    required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Электронная почта</label>
+
+            <input
+                    type="email"
+                    id="email"
+                    class="form-control"
+                    placeholder="example@gmail.com"
+                    maxlength="150"
+                    required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Пароль</label>
+
+            <input
+                    type="password"
+                    id="password"
+                    class="form-control"
+                    placeholder="Минимум 8 символов"
+                    minlength="8"
+                    required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">Повторите пароль</label>
+
+            <input
+                    type="password"
+                    id="confirmPassword"
+                    class="form-control"
+                    placeholder="Повторите пароль"
+                    minlength="8"
+                    required>
+        </div>
+
+        <button
+                type="submit"
+                id="registerButton"
+                class="btn btn-primary btn-block">
+
+            Создать аккаунт
+
+        </button>
+
+    </form>
+
+    <div class="auth-bottom">
+        Уже есть аккаунт?
+        <a href="/login.html">Войти</a>
+    </div>
+
+    <div class="auth-bottom">
+        <a href="/">Вернуться на главную</a>
+    </div>
+
+</div>
+
+</body>
+</html>

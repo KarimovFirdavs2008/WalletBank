@@ -1,0 +1,281 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WalletBank — Админ-панель</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">W</div>
+            <div class="logo-text">
+                <strong>WalletBank</strong>
+                <span>Банковская система</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="/dashboard.html" data-page="dashboard">
+                <span class="menu-icon">◫</span>
+                <span>Мой кошелёк</span>
+            </a>
+
+            <a href="/cards.html" data-page="cards">
+                <span class="menu-icon">💳</span>
+                <span>Банковские карты</span>
+            </a>
+
+            <a href="/operations.html" data-page="operations">
+                <span class="menu-icon">⇄</span>
+                <span>Операции</span>
+            </a>
+
+            <a href="/transactions.html" data-page="transactions">
+                <span class="menu-icon">📋</span>
+                <span>История транзакций</span>
+            </a>
+
+            <a href="/admin.html" id="adminLink" data-page="admin" hidden>
+                <span class="menu-icon">⚙</span>
+                <span>Админ-панель</span>
+            </a>
+
+            <a href="/permissions.html" id="permissionsLink"
+               data-page="permissions" hidden>
+                <span class="menu-icon">🔐</span>
+                <span>Разрешения</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout-button" onclick="logout()">
+                <span>↪</span>
+                Выйти из аккаунта
+            </button>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Админ-панель</h1>
+                <p>Управление пользователями и кошельками</p>
+            </div>
+
+            <div>
+                <strong id="adminName">Администратор</strong>
+            </div>
+        </header>
+
+        <div class="admin-content">
+
+            <div id="pageMessage" class="admin-message"></div>
+
+            <!-- Все кошельки -->
+            <section class="panel">
+                <h2>Все кошельки пользователей</h2>
+
+                <button id="refreshWalletsButton" class="btn btn-outline">
+                    Обновить список
+                </button>
+
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Владелец</th>
+                            <th>Email</th>
+                            <th>Телефон</th>
+                            <th>Номер счёта</th>
+                            <th>Баланс</th>
+                            <th>Лимит</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="walletsBody">
+                        <tr>
+                            <td colspan="9">Загрузка кошельков...</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Управление выбранным кошельком -->
+            <section id="managementSection" class="panel admin-section" hidden>
+
+                <h2>Управление кошельком</h2>
+
+                <p>
+                    Выбранный пользователь:
+                    <strong id="selectedOwner">—</strong>
+                </p>
+
+                <p>
+                    Номер счёта:
+                    <strong id="selectedAccount">—</strong>
+                </p>
+
+                <input type="hidden" id="selectedWalletId">
+
+                <!-- Редактирование -->
+                <div class="admin-section">
+                    <h3>Изменить данные кошелька</h3>
+
+                    <form id="editWalletForm">
+                        <div class="admin-form-grid">
+                            <div>
+                                <label for="editFullName">ФИО</label>
+                                <input type="text" id="editFullName"
+                                       class="form-control" required>
+                            </div>
+
+                            <div>
+                                <label for="editPhoneNumber">Телефон</label>
+                                <input type="text" id="editPhoneNumber"
+                                       class="form-control" required>
+                            </div>
+
+                            <div id="limitManagementSection" hidden>
+                                <label for="editLimit">Лимит кошелька</label>
+                                <input type="number"
+                                       id="editLimit"
+                                       class="form-control"
+                                       min="0.01"
+                                       step="0.01">
+
+                                <button type="button"
+                                        id="changeLimitButton"
+                                        class="btn btn-primary">
+                                    Изменить лимит
+                                </button>
+
+                                <div id="limitMessage" class="form-message"></div>
+                            </div>
+                        </div>
+                        <br>    
+                        <button type="submit" class="btn btn-primary">
+                            Сохранить изменения
+                        </button>
+
+                        <div id="editMessage" class="form-message"></div>
+                    </form>
+                </div>
+
+                <!-- Пополнение и снятие -->
+                <br>
+                <div class="admin-section">
+                    <h3>Финансовые операции</h3>
+
+                    <div class="admin-form-grid">
+
+                        <form id="adminDepositForm">
+                            <label for="adminDepositAmount">
+                                Сумма пополнения
+                            </label>
+
+                            <input type="number" id="adminDepositAmount"
+                                   class="form-control" min="0.01"
+                                   step="0.01" required>
+
+                            <button type="submit" class="btn btn-primary">
+                                Пополнить
+                            </button>
+
+                            <div id="adminDepositMessage"
+                                 class="form-message"></div>
+                        </form>
+
+                        <form id="adminWithdrawForm">
+                            <label for="adminWithdrawAmount">
+                                Сумма снятия
+                            </label>
+
+                            <input type="number" id="adminWithdrawAmount"
+                                   class="form-control" min="0.01"
+                                   step="0.01" required>
+
+                            <button type="submit" class="btn btn-primary">
+                                Снять деньги
+                            </button>
+
+                            <div id="adminWithdrawMessage"
+                                 class="form-message"></div>
+                        </form>
+
+                    </div>
+                </div>
+
+                <!-- Идентификация -->
+                <br>
+                <div class="admin-section">
+                    <h3>Идентификация</h3>
+                    <br>
+                    <button id="verifyWalletButton"
+                            class="btn btn-primary">
+                        Подтвердить идентификацию
+                    </button>
+
+                    <div id="verifyMessage" class="form-message"></div>
+                </div>
+
+                <!-- История -->
+                <br>
+                <div class="admin-section">
+                    <h3>История операций пользователя</h3>
+
+                    <button id="refreshHistoryButton"
+                            class="btn btn-outline">
+                        Обновить историю
+                    </button>
+
+                    <div class="admin-table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Дата</th>
+                                <th>Операция</th>
+                                <th>Сумма</th>
+                                <th>Баланс до</th>
+                                <th>Баланс после</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="adminTransactionsBody">
+                            <tr>
+                                <td colspan="6">Выберите кошелёк.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+</div>
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/sidebar.js"></script>
+<script src="/js/admin.js"></script>
+
+</body>
+</html>

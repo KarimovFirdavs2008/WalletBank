@@ -1,0 +1,211 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>История транзакций — WalletBank</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="/lib/xlsx.full.min.js"></script>
+    <script src="/lib/html2pdf.bundle.min.js"></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/sidebar.js" defer></script>
+    <script src="/js/transactions.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">W</div>
+            <div class="logo-text">
+                <strong>WalletBank</strong>
+                <span>Банковская система</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="/dashboard.html" data-page="dashboard">
+                <span class="menu-icon">◫</span>
+                <span>Мой кошелёк</span>
+            </a>
+
+            <a href="/cards.html" data-page="cards">
+                <span class="menu-icon">💳</span>
+                <span>Банковские карты</span>
+            </a>
+
+            <a href="/operations.html" data-page="operations">
+                <span class="menu-icon">⇄</span>
+                <span>Операции</span>
+            </a>
+
+            <a href="/transactions.html" data-page="transactions">
+                <span class="menu-icon">📋</span>
+                <span>История транзакций</span>
+            </a>
+
+            <a href="/admin.html" id="adminLink" data-page="admin" hidden>
+                <span class="menu-icon">⚙</span>
+                <span>Админ-панель</span>
+            </a>
+
+            <a href="/permissions.html" id="permissionsLink"
+               data-page="permissions" hidden>
+                <span class="menu-icon">🔐</span>
+                <span>Разрешения</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout-button" onclick="logout()">
+                <span>↪</span>
+                Выйти из аккаунта
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>История транзакций</h1>
+
+                <p class="auth-description"
+                   style="text-align:left; margin:8px 0 0">
+                    Все операции по вашему кошельку
+                </p>
+            </div>
+
+        </header>
+
+        <div class="panel transaction-panel">
+
+
+            <div class="panel-header">
+
+                <h2>Мои транзакции</h2>
+
+                <div class="transaction-actions">
+
+                    <button
+                            type="button"
+                            id="downloadTransactionsButton"
+                            class="btn btn-primary">
+                        📄 Скачать PDF
+                    </button>
+
+                    <button
+                            type="button"
+                            id="downloadExcelButton"
+                            class="btn btn-primary">
+                        📊 Скачать Excel
+                    </button>
+
+                    <button
+                            type="button"
+                            id="refreshTransactionsButton"
+                            class="btn btn-outline">
+                        ↻ Обновить
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="transaction-filter">
+
+                <div class="filter-date-group">
+                    <label for="transactionDateFrom">С даты:</label>
+                    <input
+                            type="date"
+                            id="transactionDateFrom"
+                            class="form-control"
+                    >
+                </div>
+
+                <div class="filter-date-group">
+                    <label for="transactionDateTo">По дату:</label>
+                    <input
+                            type="date"
+                            id="transactionDateTo"
+                            class="form-control"
+                    >
+                </div>
+
+                <button
+                        type="button"
+                        id="filterTransactionsButton"
+                        class="btn btn-primary">
+                    Применить
+                </button>
+
+                <button
+                        type="button"
+                        id="resetTransactionFilterButton"
+                        class="btn btn-outline">
+                    Все даты
+                </button>
+
+            </div>
+
+
+
+            <p id="transactionsLoading" hidden>
+                Загружаем историю операций...
+            </p>
+
+            <div id="transactionsError" class="form-message"></div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Тип операции</th>
+                        <th>Сумма</th>
+                        <th>Отправитель</th>
+                        <th>Получатель</th>
+                        <th>До операции</th>
+                        <th>После операции</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="transactionsBody">
+
+                    <tr>
+                        <td colspan="7">
+                            История операций пока пуста.
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

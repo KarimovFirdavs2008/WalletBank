@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WalletBank — Банковские карты</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/sidebar.js" defer></script>
+    <script src="/js/cards.js" defer></script>
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Боковая панель -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">W</div>
+            <div class="logo-text">
+                <strong>WalletBank</strong>
+                <span>Банковская система</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="/dashboard.html" data-page="dashboard">
+                <span class="menu-icon">◫</span>
+                <span>Мой кошелёк</span>
+            </a>
+
+            <a href="/cards.html" data-page="cards">
+                <span class="menu-icon">💳</span>
+                <span>Банковские карты</span>
+            </a>
+
+            <a href="/operations.html" data-page="operations">
+                <span class="menu-icon">⇄</span>
+                <span>Операции</span>
+            </a>
+
+            <a href="/transactions.html" data-page="transactions">
+                <span class="menu-icon">📋</span>
+                <span>История транзакций</span>
+            </a>
+
+            <a href="/admin.html" id="adminLink" data-page="admin" hidden>
+                <span class="menu-icon">⚙</span>
+                <span>Админ-панель</span>
+            </a>
+
+            <a href="/permissions.html" id="permissionsLink"
+               data-page="permissions" hidden>
+                <span class="menu-icon">🔐</span>
+                <span>Разрешения</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout-button" onclick="logout()">
+                <span>↪</span>
+                Выйти из аккаунта
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- Основная часть -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Банковские карты</h1>
+                <p>Управление банковскими картами</p>
+            </div>
+
+            <div class="topbar-user">
+                <span id="userFullName">Пользователь</span>
+            </div>
+        </header>
+
+        <!-- Информация -->
+        <section class="panel">
+            <h2>Мои банковские карты</h2>
+            <p>
+                Добавляйте карты, пополняйте кошелёк и выводите
+                деньги на свои банковские карты.
+            </p>
+
+            <div id="cardsMessage" class="form-message"></div>
+        </section>
+
+        <!-- Список карт -->
+        <section class="cards-section">
+            <div class="section-heading">
+                <h2>Мои карты</h2>
+
+                <button class="btn btn-primary" id="showAddCardBtn">
+                    + Добавить карту
+                </button>
+            </div>
+
+            <div id="cardsLoading" class="panel">
+                Загрузка банковских карт...
+            </div>
+
+            <div id="cardsContainer" class="cards-grid"></div>
+
+            <div id="emptyCards" class="panel" hidden>
+                <h3>У вас пока нет банковских карт</h3>
+                <p>Добавьте свою первую карту, чтобы начать работу.</p>
+            </div>
+        </section>
+
+        <!-- Добавление карты -->
+        <section class="panel" id="addCardPanel" hidden>
+            <div class="section-heading">
+                <h2>Добавить банковскую карту</h2>
+
+                <button class="btn btn-secondary" id="closeAddCardBtn">
+                    Закрыть
+                </button>
+            </div>
+
+            <form id="addCardForm">
+
+                <div class="form-group">
+                    <label for="cardholderName">Имя владельца карты</label>
+                    <input
+                            type="text"
+                            id="cardholderName"
+                            placeholder="Например: FIRDAVS KARIMOV"
+                            maxlength="150"
+                            required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cardNumber">Номер карты</label>
+                    <input
+                            type="text"
+                            id="cardNumber"
+                            placeholder="1234567812345678"
+                            inputmode="numeric"
+                            maxlength="16"
+                            pattern="[0-9]{16}"
+                            required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiryMonth">Месяц окончания</label>
+                        <select id="expiryMonth" required>
+                            <option value="">Месяц</option>
+                            <option value="1">01</option>
+                            <option value="2">02</option>
+                            <option value="3">03</option>
+                            <option value="4">04</option>
+                            <option value="5">05</option>
+                            <option value="6">06</option>
+                            <option value="7">07</option>
+                            <option value="8">08</option>
+                            <option value="9">09</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiryYear">Год окончания</label>
+                        <input
+                                type="number"
+                                id="expiryYear"
+                                min="2026"
+                                max="2100"
+                                placeholder="2028"
+                                required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="addCardBtn">
+                    Добавить карту
+                </button>
+
+                <div id="addCardMessage" class="form-message"></div>
+            </form>
+        </section>
+
+        <!-- Операции с картой -->
+        <section class="panel" id="cardOperationPanel" hidden>
+            <div class="section-heading">
+                <div>
+                    <h2 id="operationTitle">Операция с картой</h2>
+                    <p id="selectedCardNumber"></p>
+                </div>
+
+                <button class="btn btn-secondary" id="closeOperationBtn">
+                    Закрыть
+                </button>
+            </div>
+
+            <div class="operation-info">
+                <div>
+                    <span>Баланс карты</span>
+                    <h3 id="selectedCardBalance">0.00 TJS</h3>
+                </div>
+            </div>
+
+            <form id="cardOperationForm">
+                <input type="hidden" id="selectedCardId">
+
+                <div class="form-group">
+                    <label for="operationAmount">Сумма операции (TJS)</label>
+                    <input
+                            type="number"
+                            id="operationAmount"
+                            min="0.01"
+                            max="1000000"
+                            step="0.01"
+                            placeholder="Например: 500"
+                            required>
+                </div>
+
+                <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="operationSubmitBtn">
+                    Подтвердить операцию
+                </button>
+
+                <div id="operationMessage" class="form-message"></div>
+            </form>
+        </section>
+        <br>
+        <br>
+        <br>
+        <footer class="page-footer">
+            <p>WalletBank © 2026. Демонстрационная финансовая система.</p>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

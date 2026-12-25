@@ -1,0 +1,138 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление разрешениями</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="permissions-page">
+
+<div class="dashboard-layout">
+
+    <!-- Боковая панель -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">W</div>
+            <div class="logo-text">
+                <strong>WalletBank</strong>
+                <span>Банковская система</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="/dashboard.html" data-page="dashboard">
+                <span class="menu-icon">◫</span>
+                <span>Мой кошелёк</span>
+            </a>
+
+            <a href="/cards.html" data-page="cards">
+                <span class="menu-icon">💳</span>
+                <span>Банковские карты</span>
+            </a>
+
+            <a href="/operations.html" data-page="operations">
+                <span class="menu-icon">⇄</span>
+                <span>Операции</span>
+            </a>
+
+            <a href="/transactions.html" data-page="transactions">
+                <span class="menu-icon">📋</span>
+                <span>История транзакций</span>
+            </a>
+
+            <a href="/admin.html" id="adminLink" data-page="admin" hidden>
+                <span class="menu-icon">⚙</span>
+                <span>Админ-панель</span>
+            </a>
+
+            <a href="/permissions.html" id="permissionsLink"
+               data-page="permissions" hidden>
+                <span class="menu-icon">🔐</span>
+                <span>Разрешения</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout-button" onclick="logout()">
+                <span>↪</span>
+                Выйти из аккаунта
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Основная часть страницы -->
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h1>Управление разрешениями</h1>
+                <p>Настройка доступа пользователей к функциям WalletBank</p>
+            </div>
+
+            <a href="/dashboard.html" class="btn btn-outline">
+                ← Мой кошелёк
+            </a>
+        </div>
+
+        <div id="message"></div>
+
+        <div class="permissions-card">
+
+            <h2>Выбор пользователя</h2>
+
+            <label for="userSelect">
+                Пользователь
+            </label>
+
+            <select id="userSelect">
+                <option value="">Загрузка пользователей...</option>
+            </select>
+
+            <p id="userInfo"></p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Разрешения</h2>
+
+            <p>
+                Отметь действия, которые разрешены выбранному пользователю.
+            </p>
+
+            <div id="permissionsList">
+                <p class="empty">Сначала выбери пользователя.</p>
+            </div>
+
+            <div class="actions">
+
+                <button class="btn btn-primary" id="saveButton" disabled>
+                    Сохранить разрешения
+                </button>
+
+                <button class="btn btn-primary" id="resetButton" class="secondary" disabled>
+                    Снять все галочки
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/sidebar.js"></script>
+<script src="/js/permissions.js"></script>
+
+</body>
+</html>

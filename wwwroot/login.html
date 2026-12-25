@@ -1,0 +1,83 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Вход — WalletBank</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js" defer></script>
+    <script src="/js/login.js" defer></script>
+</head>
+
+<body class="auth-page">
+
+<div class="auth-card">
+
+    <div class="auth-logo">
+        <a href="/" class="brand">
+            <span class="brand-icon">W</span>
+            WalletBank
+        </a>
+    </div>
+
+    <h1>С возвращением!</h1>
+
+    <p class="auth-description">
+        Войдите в свой аккаунт для управления кошельком.
+    </p>
+
+    <div id="message" class="form-message"></div>
+
+    <form id="loginForm">
+
+        <div class="form-group">
+            <label for="email">Электронная почта</label>
+
+            <input
+                    type="email"
+                    id="email"
+                    class="form-control"
+                    placeholder="example@gmail.com"
+                    required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Пароль</label>
+
+            <input
+                    type="password"
+                    id="password"
+                    class="form-control"
+                    placeholder="Введите пароль"
+                    required>
+        </div>
+
+        <button
+                type="submit"
+                id="loginButton"
+                class="btn btn-primary btn-block">
+
+            Войти в аккаунт
+
+        </button>
+
+    </form>
+
+    <div class="auth-bottom">
+        Нет аккаунта?
+        <a href="/register.html">Зарегистрироваться</a>
+    </div>
+
+    <div class="auth-bottom">
+        <a href="/">Вернуться на главную</a>
+    </div>
+
+</div>
+
+</body>
+</html>
